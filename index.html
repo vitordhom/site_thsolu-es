@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TH Soluções — Eletricista e Hidráulico em Pinhais</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231A1A1A'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='11' fill='%23F5C800'>TH</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --y: #F5C800;
+  --yd: #c9a300;
+  --black: #0e0e0e;
+  --dark: #161616;
+  --dark2: #1e1e1e;
+  --dark3: #252525;
+  --text: #F0F0F0;
+  --muted: #808080;
+  --border: rgba(245,200,0,0.12);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+.led-text { text-shadow: 0 0 12px rgba(245,200,0,0.55), 0 0 30px rgba(245,200,0,0.2); }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 64px;
+  background: rgba(14,14,14,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+.logo-mark { width: 40px; height: 40px; flex-shrink: 0; }
+.logo-mark svg { width: 100%; height: 100%; display:block; }
+.logo-wordmark { line-height: 1.1; }
+.logo-wordmark strong {
+  display: block; font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 1.1rem; letter-spacing: 0.04em;
+  color: var(--text); text-transform: uppercase;
+}
+.logo-wordmark span { font-size: 0.58rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+
+.nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--y); }
+.nav-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--y); color: #000 !important;
+  padding: 0.5rem 1.1rem; border-radius: 5px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700 !important; font-size: 0.85rem !important;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  text-decoration: none; transition: opacity 0.2s, transform 0.15s;
+}
+.nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* URGENCY BAR */
+.urgency-bar {
+  margin-top: 64px; background: var(--y);
+  padding: 0.5rem 1rem; text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.95rem; letter-spacing: 0.05em; color: #000;
+  position: relative; overflow: hidden;
+}
+.urgency-bar::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  animation: shimmer 4s ease-in-out infinite;
+}
+@keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+.urgency-bar a { color: #000; font-weight: 900; text-decoration: underline; position: relative; }
+
+/* HERO */
+.hero {
+  min-height: 90vh; max-width: 1100px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: 4rem 2rem; position: relative;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(245,200,0,0.08); border: 1px solid rgba(245,200,0,0.28);
+  color: var(--y); font-size: 0.74rem; font-weight: 600;
+  padding: 0.32rem 0.85rem; border-radius: 4px;
+  margin-bottom: 1.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.hero-eyebrow::before {
+  content:''; width:6px; height:6px; border-radius:50%; background:var(--y);
+  box-shadow: 0 0 8px var(--y); animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.35;transform:scale(0.85)} }
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 900;
+  line-height: 0.92; text-transform: uppercase; letter-spacing: -0.01em;
+  color: var(--text); max-width: 840px; margin-bottom: 1.5rem;
+}
+.hero h1 em { color: var(--y); font-style: normal; }
+
+.hero-sub { font-size: 1.05rem; color: var(--muted); max-width: 470px; margin-bottom: 2.3rem; line-height: 1.7; }
+.hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--y); color: #000;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 1.05rem; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 0.9rem 2rem; border-radius: 6px; text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(245,200,0,0.35); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--text);
+  font-weight: 500; font-size: 0.92rem;
+  padding: 0.9rem 1.7rem; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.13); text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--y); color: var(--y); }
+
+.hero-trust { display: flex; gap: 2.5rem; margin-top: 3.5rem; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 2rem; }
+.trust-item { display: flex; align-items: center; gap: 11px; }
+.trust-icon { font-size: 1.4rem; }
+.trust-text strong {
+  display: block; font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.5rem; font-weight: 800; color: var(--y); line-height: 1;
+}
+.trust-text span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.hero-accent { display: none; }
+
+/* LED DIVIDER */
+.led-divider {
+  height: 2px; background: var(--y);
+  box-shadow: 0 0 8px var(--y), 0 0 20px rgba(245,200,0,0.3);
+  position: relative; overflow: hidden;
+}
+.led-divider::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 80px;
+  background: rgba(255,255,255,0.65); filter: blur(2px);
+  animation: led-sweep 3.5s ease-in-out infinite;
+}
+@keyframes led-sweep { 0%{left:-80px} 100%{left:100%} }
+
+.eyebrow {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.76rem;
+  color: var(--y); letter-spacing: 0.15em; text-transform: uppercase;
+  display: block; margin-bottom: 0.5rem; font-weight: 600;
+}
+.section-h {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+  text-transform: uppercase; line-height: 1.04; color: var(--text); margin-bottom: 0.8rem;
+}
+.section-sub { font-size: 0.93rem; color: var(--muted); max-width: 470px; line-height: 1.7; margin-bottom: 3rem; }
+
+/* SERVICES CAROUSEL */
+.carousel-section { background: var(--dark); padding: 5rem 0; overflow: hidden; }
+.carousel-head { max-width: 1100px; margin: 0 auto 2.5rem; padding: 0 2rem; }
+
+.marquee-outer { position: relative; }
+.marquee-outer::before, .marquee-outer::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 110px; z-index: 2; pointer-events: none;
+}
+.marquee-outer::before { left:0; background: linear-gradient(to right, var(--dark), transparent); }
+.marquee-outer::after  { right:0; background: linear-gradient(to left, var(--dark), transparent); }
+
+.marquee-track { display: flex; gap: 1.25rem; width: max-content; animation: marquee 32s linear infinite; padding: 0.5rem 2rem; }
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+.job-card {
+  flex-shrink: 0; width: 250px;
+  background: var(--dark2); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; overflow: hidden;
+  transition: border-color 0.25s, transform 0.2s;
+  position: relative;
+}
+.job-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--y); transform: scaleY(0); transform-origin: top; transition: transform 0.3s;
+}
+.job-card:hover { border-color: rgba(245,200,0,0.32); transform: translateY(-4px); }
+.job-card:hover::before { transform: scaleY(1); }
+.job-card-body { padding: 1.4rem 1.3rem; }
+.job-card-body h4 {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 700;
+  text-transform: uppercase; color: var(--text); margin-bottom: 0.4rem; letter-spacing: 0.02em;
+}
+.job-card-body p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; min-height: 2.5rem; }
+.job-tag {
+  display: inline-block; margin-top: 0.8rem;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.66rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--y);
+  background: rgba(245,200,0,0.09); padding: 0.18rem 0.55rem; border-radius: 3px;
+}
+
+/* NICHOS */
+.niches-section { background: var(--dark); padding: 5rem 2rem; }
+.niches-inner { max-width: 1100px; margin: 0 auto; }
+.niches-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem; margin-bottom: 2.5rem;
+}
+.niche-card {
+  background: var(--dark2); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 1.6rem;
+  position: relative; overflow: hidden;
+  transition: border-color 0.25s, transform 0.2s;
+}
+.niche-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--y); transform: scaleY(0); transform-origin: top; transition: transform 0.3s;
+}
+.niche-card:hover { border-color: rgba(245,200,0,0.22); transform: translateY(-3px); }
+.niche-card:hover::before { transform: scaleY(1); }
+.niche-icon { font-size: 2rem; display: block; margin-bottom: 0.9rem; }
+.niche-card h4 {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 700;
+  text-transform: uppercase; color: var(--text); margin-bottom: 0.5rem; letter-spacing: 0.02em;
+}
+.niche-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+.niches-cta { text-align: center; }
+
+/* REVIEWS */
+.reviews-inner { max-width: 1100px; margin: 0 auto; }
+.reviews-top { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem; }
+.rating-block { display: flex; align-items: center; gap: 1.2rem; }
+.rating-num { font-family: 'Barlow Condensed', sans-serif; font-size: 5rem; font-weight: 900; color: var(--y); line-height: 0.9; }
+.rating-meta strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: var(--text); }
+.rating-meta span { font-size: 0.75rem; color: var(--muted); }
+.stars-row { color: var(--y); font-size: 1.2rem; letter-spacing: 2px; }
+
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.rev-card {
+  background: var(--dark2); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s;
+}
+.rev-card:hover { border-color: rgba(245,200,0,0.22); transform: translateY(-3px); }
+.rev-stars { color: var(--y); font-size: 0.82rem; letter-spacing: 2px; margin-bottom: 0.75rem; }
+.rev-card blockquote { font-size: 0.87rem; color: var(--muted); line-height: 1.65; font-style: italic; margin-bottom: 1rem; }
+.rev-author { display: flex; align-items: center; gap: 9px; }
+.rev-avatar {
+  width: 34px; height: 34px; border-radius: 50%; background: rgba(245,200,0,0.13);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 800; color: var(--y); flex-shrink: 0;
+}
+.rev-name { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text); }
+.rev-src { font-size: 0.71rem; color: var(--muted); }
+
+/* CTA */
+.cta-section { background: var(--dark); padding: 5rem 2rem; }
+.cta-inner { max-width: 760px; margin: 0 auto; }
+.cta-box {
+  background: var(--y); border-radius: 18px; padding: 3.5rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent 55%); pointer-events:none;
+}
+.cta-box h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900;
+  text-transform: uppercase; color: #000; line-height: 1.04; margin-bottom: 0.8rem; position: relative;
+}
+.cta-box p { color: rgba(0,0,0,0.62); font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; position: relative; }
+.btn-dark {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #000; color: var(--y);
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 1rem 2.5rem; border-radius: 7px; text-decoration: none; position: relative;
+  transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.btn-dark:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+.cta-note { margin-top: 1.2rem; font-size: 0.78rem; color: rgba(0,0,0,0.5); position: relative; }
+
+/* FOOTER */
+footer {
+  background: var(--dark); border-top: 1px solid var(--border);
+  padding: 1.8rem 2rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { display: flex; align-items: center; gap: 10px; }
+.footer-logo-mark { width: 34px; height: 34px; flex-shrink: 0; }
+.footer-logo-mark svg { width: 100%; height: 100%; display: block; }
+.footer-logo-text { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text); }
+footer p { font-size: 0.76rem; color: var(--muted); }
+footer a { color: var(--y); text-decoration: none; }
+
+.wicon { width: 19px; height: 19px; fill: currentColor; flex-shrink: 0; }
+.wicon-sm { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hero{padding:3rem 1.5rem;}
+  .reviews-top{flex-direction:column;align-items:flex-start;}
+  .cta-box{padding:2.2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 42 44" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="21" cy="23" r="14" fill="none" stroke="#F0F0F0" stroke-width="2.4"/>
+        <path d="M17.5 10 L17.5 13.5 M24.5 10 L24.5 13.5" stroke="#F0F0F0" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M15.5 13.5 Q21 17 26.5 13.5 L25 17 Q21 19.5 17 17 Z" fill="#F0F0F0"/>
+        <circle cx="21" cy="21.5" r="3" fill="#F0F0F0"/>
+        <path d="M14 25 Q21 22 28 25 L26 31 L23 29.5 L23 34 L19 34 L19 29.5 L16 31 Z" fill="#F0F0F0"/>
+        <path d="M13.5 7.5 L11.5 11.5 L13.5 11 L12 14.5" stroke="#F5C800" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28.5 7.5 L30.5 11.5 L28.5 11 L30 14.5" stroke="#F5C800" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="logo-wordmark">
+      <strong>TH Soluções</strong>
+      <span>Satisfação em atender</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Elétrica</a></li>
+    <li><a href="#hidraulica">Hidráulica</a></li>
+    <li><a href="#segmentos">Segmentos</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+    <li>
+      <a href="https://wa.me/5541995226243?text=Olá%2C%20preciso%20de%20um%20orçamento." class="nav-cta">
+        <svg class="wicon-sm" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Chamar agora
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  ⚡ Atendimento 24 horas — Emergências elétricas e hidráulicas &nbsp;·&nbsp;
+  <a href="https://wa.me/5541995226243?text=Tenho%20uma%20emergência%20e%20preciso%20de%20atendimento%20urgente.">(41) 99521-6242</a>
+</div>
+
+<!-- HERO -->
+<div style="position:relative; overflow:hidden; background:var(--black);">
+  <div class="hero">
+    <div class="hero-eyebrow">✦ Pinhais e região · 24 horas</div>
+    <h1>Problema<br>elétrico?<br><em class="led-text">A gente resolve.</em></h1>
+    <p class="hero-sub">Reparos, instalações e manutenções com agilidade, segurança e preço justo. Mais de 75 clientes avaliando 5 estrelas.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5541995226243?text=Olá%20Thiago%2C%20preciso%20de%20um%20orçamento." class="btn-primary">
+        <svg class="wicon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Pedir orçamento grátis
+      </a>
+      <a href="#servicos" class="btn-outline">Ver serviços ↓</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-icon">⭐</span><div class="trust-text"><strong>5,0</strong><span>75 avaliações Google</span></div></div>
+      <div class="trust-item"><span class="trust-icon">⚡</span><div class="trust-text"><strong>24h</strong><span>Atendimento emergencial</span></div></div>
+      <div class="trust-item"><span class="trust-icon">📍</span><div class="trust-text"><strong>Pinhais</strong><span>e região metropolitana</span></div></div>
+    </div>
+  </div>
+  <div class="hero-accent"></div>
+</div>
+
+<div class="led-divider"></div>
+
+<!-- SERVICES CAROUSEL — ELÉTRICA -->
+<div class="carousel-section" id="servicos">
+  <div class="carousel-head">
+    <span class="eyebrow">// serviços elétricos</span>
+    <h2 class="section-h">Elétrica</h2>
+    <p class="section-sub" style="margin-bottom:0;">Do pequeno reparo à instalação completa, com segurança e acabamento.</p>
+  </div>
+
+  <div class="marquee-outer">
+    <div class="marquee-track">
+      <div class="job-card"><div class="job-card-body"><h4>Instalação elétrica</h4><p>Tomadas, interruptores, pontos de luz e quadro de distribuição.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Emergência 24h</h4><p>Curto-circuito, disjuntor queimado, chuveiro sem funcionar.</p><span class="job-tag">Urgência</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Chuveiro elétrico</h4><p>Troca, instalação e manutenção de chuveiros e aquecedores.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Quadro elétrico</h4><p>Revisão, troca de disjuntores e ampliação de circuitos.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Câmeras e alarmes</h4><p>Instalação de câmeras de segurança e sistemas de alarme.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Ar-condicionado</h4><p>Instalação e manutenção de splits residenciais e comerciais.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Iluminação</h4><p>Projeto e instalação de iluminação interna, externa e de ambiente.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Serviço comercial</h4><p>Atendimento elétrico para comércios, condomínios e empresas.</p><span class="job-tag">Comercial</span></div></div>
+      <!-- duplicatas -->
+      <div class="job-card"><div class="job-card-body"><h4>Instalação elétrica</h4><p>Tomadas, interruptores, pontos de luz e quadro de distribuição.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Emergência 24h</h4><p>Curto-circuito, disjuntor queimado, chuveiro sem funcionar.</p><span class="job-tag">Urgência</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Chuveiro elétrico</h4><p>Troca, instalação e manutenção de chuveiros e aquecedores.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Quadro elétrico</h4><p>Revisão, troca de disjuntores e ampliação de circuitos.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Câmeras e alarmes</h4><p>Instalação de câmeras de segurança e sistemas de alarme.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Ar-condicionado</h4><p>Instalação e manutenção de splits residenciais e comerciais.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Iluminação</h4><p>Projeto e instalação de iluminação interna, externa e de ambiente.</p><span class="job-tag">Elétrica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Serviço comercial</h4><p>Atendimento elétrico para comércios, condomínios e empresas.</p><span class="job-tag">Comercial</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="led-divider"></div>
+
+<!-- SERVICES CAROUSEL — HIDRÁULICA -->
+<div class="carousel-section" id="hidraulica">
+  <div class="carousel-head">
+    <span class="eyebrow">// serviços hidráulicos</span>
+    <h2 class="section-h">Hidráulica</h2>
+    <p class="section-sub" style="margin-bottom:0;">Vazamentos, instalações e manutenção em geral, sem dor de cabeça.</p>
+  </div>
+
+  <div class="marquee-outer">
+    <div class="marquee-track" style="animation-direction: reverse;">
+      <div class="job-card"><div class="job-card-body"><h4>Vazamentos</h4><p>Detecção e reparo de vazamentos em paredes, lajes e tubulações.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Torneiras e vasos</h4><p>Troca de torneiras, válvulas de descarga e registros.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Caixa d'água</h4><p>Limpeza, instalação e reparo de caixas d'água e bombas.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Desentupimento</h4><p>Pias, ralos, vasos e tubulações entupidas com agilidade.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Aquecedor</h4><p>Instalação e manutenção de aquecedores a gás e solar.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Encanamento</h4><p>Troca e reparo de tubulações de água e esgoto.</p><span class="job-tag">Hidráulica</span></div></div>
+      <!-- duplicatas -->
+      <div class="job-card"><div class="job-card-body"><h4>Vazamentos</h4><p>Detecção e reparo de vazamentos em paredes, lajes e tubulações.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Torneiras e vasos</h4><p>Troca de torneiras, válvulas de descarga e registros.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Caixa d'água</h4><p>Limpeza, instalação e reparo de caixas d'água e bombas.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Desentupimento</h4><p>Pias, ralos, vasos e tubulações entupidas com agilidade.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Aquecedor</h4><p>Instalação e manutenção de aquecedores a gás e solar.</p><span class="job-tag">Hidráulica</span></div></div>
+      <div class="job-card"><div class="job-card-body"><h4>Encanamento</h4><p>Troca e reparo de tubulações de água e esgoto.</p><span class="job-tag">Hidráulica</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="led-divider"></div>
+
+<!-- NICHOS / SEGMENTOS -->
+<div class="niches-section" id="segmentos">
+  <div class="niches-inner">
+    <span class="eyebrow">// para o seu negócio</span>
+    <h2 class="section-h">Atendemos todo tipo de estrutura</h2>
+    <p class="section-sub">Seja para reforçar a estrutura elétrica do seu espaço, deixá-la mais bonita e segura, ou fazer uma simples manutenção — terei a satisfação em atendê-lo.</p>
+
+    <div class="niches-grid">
+      <div class="niche-card">
+        <h4>Academias</h4>
+        <p>Carga elétrica reforçada para equipamentos pesados, ar-condicionado e iluminação de ambiente.</p>
+      </div>
+      <div class="niche-card">
+        <h4>Clínicas de estética</h4>
+        <p>Instalações seguras para aparelhos sensíveis, iluminação adequada e ambiente acolhedor.</p>
+      </div>
+      <div class="niche-card">
+        <h4>Salões de beleza</h4>
+        <p>Pontos de energia bem distribuídos para secadores, chapinhas e estações de trabalho.</p>
+      </div>
+      <div class="niche-card">
+        <h4>Escritórios</h4>
+        <p>Rede elétrica organizada para computadores, servidores e iluminação corporativa.</p>
+      </div>
+      <div class="niche-card">
+        <h4>Galpões logísticos</h4>
+        <p>Infraestrutura de alta demanda, iluminação industrial e quadros de força dimensionados.</p>
+      </div>
+      <div class="niche-card">
+        <h4>Residências</h4>
+        <p>Do reparo do dia a dia à reforma elétrica completa, com segurança e acabamento.</p>
+      </div>
+    </div>
+
+    <div class="niches-cta">
+      <a href="https://wa.me/5541995226243?text=Olá%20Thiago%2C%20tenho%20um%20negócio%20e%20gostaria%20de%20um%20orçamento." class="btn-primary">
+        <svg class="wicon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Pedir orçamento para meu negócio
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="led-divider"></div>
+
+<!-- REVIEWS -->
+<div class="reviews-section" id="avaliacoes">
+  <div class="reviews-inner">
+    <div class="reviews-top">
+      <div>
+        <span class="eyebrow">// o que dizem</span>
+        <h2 class="section-h" style="margin-bottom:0;">Avaliações reais</h2>
+      </div>
+      <div class="rating-block">
+        <span class="rating-num led-text">5,0</span>
+        <div class="rating-meta">
+          <div class="stars-row">★★★★★</div>
+          <strong>Google Maps</strong>
+          <span>75 avaliações verificadas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Ótimo profissional, serviço caprichado, show de bola e preço justo."</blockquote><div class="rev-author"><div class="rev-avatar">DV</div><div><span class="rev-name">Diego V.</span><span class="rev-src">Google · Local Guide</span></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Excelente atendimento, além de resolver o problema compartilhou dicas importantes de manutenção."</blockquote><div class="rev-author"><div class="rev-avatar">PM</div><div><span class="rev-name">Paulo M.</span><span class="rev-src">Google · Local Guide</span></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Rápido para chegar, resolveu com eficiência e ainda deu ótimas dicas de prevenção. Recomendo!"</blockquote><div class="rev-author"><div class="rev-avatar">MV</div><div><span class="rev-name">Matheus V.</span><span class="rev-src">Google</span></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Super indico! Parabéns e ótimos negócios."</blockquote><div class="rev-author"><div class="rev-avatar">AC</div><div><span class="rev-name">Ana C.</span><span class="rev-src">Google</span></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Conheci sem indicação de ninguém e fiquei muito satisfeito. Voltarei sempre que precisar."</blockquote><div class="rev-author"><div class="rev-avatar">RL</div><div><span class="rev-name">Roberto L.</span><span class="rev-src">Google</span></div></div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><blockquote>"Atendimento impecável, preço honesto e serviço bem feito. Difícil de achar assim hoje em dia."</blockquote><div class="rev-author"><div class="rev-avatar">MS</div><div><span class="rev-name">Márcia S.</span><span class="rev-src">Google</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-box">
+      <h2>Precisa resolver agora?</h2>
+      <p>Atendemos emergências 24 horas. Orçamento gratuito, sem compromisso. Resposta rápida no WhatsApp.</p>
+      <a href="https://wa.me/5541995226243?text=Olá%20Thiago%2C%20preciso%20de%20atendimento." class="btn-dark">
+        <svg class="wicon" style="fill:var(--y)" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Falar com o Thiago agora
+      </a>
+      <p class="cta-note">📍 Pinhais e região · (41) 99521-6242 · 24 horas</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-mark">
+      <svg viewBox="0 0 42 44" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="21" cy="23" r="14" fill="none" stroke="#F0F0F0" stroke-width="2.4"/>
+        <path d="M17.5 10 L17.5 13.5 M24.5 10 L24.5 13.5" stroke="#F0F0F0" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M15.5 13.5 Q21 17 26.5 13.5 L25 17 Q21 19.5 17 17 Z" fill="#F0F0F0"/>
+        <circle cx="21" cy="21.5" r="3" fill="#F0F0F0"/>
+        <path d="M14 25 Q21 22 28 25 L26 31 L23 29.5 L23 34 L19 34 L19 29.5 L16 31 Z" fill="#F0F0F0"/>
+        <path d="M13.5 7.5 L11.5 11.5 L13.5 11 L12 14.5" stroke="#F5C800" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28.5 7.5 L30.5 11.5 L28.5 11 L30 14.5" stroke="#F5C800" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="footer-logo-text">TH Soluções</div>
+  </div>
+  <p>© 2026 · Todos os direitos reservados</p>
+  <p><a href="https://wa.me/5541995226243">(41) 99521-6242</a></p>
+</footer>
+
+</body>
+</html>
